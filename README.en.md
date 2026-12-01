@@ -216,15 +216,16 @@ BoxEml.exe (or BoxEml-Linux)
 
 ### Windows (End User)
 1. Download latest **Release** from [Releases](https://github.com/joaorizzo0112/BoxEml/releases)
-2. Extract ZIP to a folder
+2. Download `BoxEml-windows-x64.zip` and extract it (the package includes `BoxEml.exe` and `SDL2.dll`)
 3. Run `BoxEml.exe`
 4. Keep `SDL2.dll`, `cores/` and `assets/` next to the executable
 5. Configure BIOS/firmware in **Tools → Systems and BIOS**
 
 ### Linux
 ```bash
-# Via Release (pre-built binary)
-wget https://github.com/joaorizzo0112/BoxEml/releases/latest/download/BoxEml-Linux
+# Via Release (pre-built package, includes libSDL2-2.0.so.0)
+wget https://github.com/joaorizzo0112/BoxEml/releases/latest/download/BoxEml-linux-x64.tar.gz
+tar -xzf BoxEml-linux-x64.tar.gz
 chmod +x BoxEml-Linux
 ./BoxEml-Linux
 

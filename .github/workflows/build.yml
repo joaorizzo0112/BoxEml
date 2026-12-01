@@ -151,8 +151,10 @@ jobs:
           New-Item -ItemType Directory -Force -Path "dist/windows-x64" | Out-Null
           Copy-Item "BoxEml.exe" "dist/windows-x64/" -Force
           Copy-Item "SDL2.dll" "dist/windows-x64/" -Force
+          Compress-Archive -Path "dist/windows-x64/*" -DestinationPath "dist/BoxEml-windows-x64.zip" -Force
           Write-Host "=== Pacote Windows ==="
           Get-ChildItem "dist/windows-x64" | Format-Table Name, Length
+          Get-ChildItem "dist/BoxEml-windows-x64.zip" | Format-Table Name, Length
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v7.0.2
@@ -165,6 +167,7 @@ jobs:
         uses: softprops/action-gh-release@v3.0.5
         with:
           files: |
+            dist/BoxEml-windows-x64.zip
             dist/windows-x64/BoxEml.exe
             dist/windows-x64/SDL2.dll
           generate_release_notes: true
@@ -199,10 +202,11 @@ jobs:
             exit 1
           fi
           cp -L "$SDL2_LIB" dist/linux-x64/
+          tar -czf dist/BoxEml-linux-x64.tar.gz -C dist/linux-x64 BoxEml-Linux libSDL2-2.0.so.0
           echo "=== Dependências do binário ==="
           ldd dist/linux-x64/BoxEml-Linux || true
           echo "=== Pacote Linux ==="
-          ls -lh dist/linux-x64
+          ls -lh dist/linux-x64 dist/BoxEml-linux-x64.tar.gz
 
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v7.0.2
@@ -215,6 +219,7 @@ jobs:
         uses: softprops/action-gh-release@v3.0.5
         with:
           files: |
+            dist/BoxEml-linux-x64.tar.gz
             dist/linux-x64/BoxEml-Linux
             dist/linux-x64/libSDL2-2.0.so.0
           generate_release_notes: true
