@@ -126,6 +126,45 @@ jobs:
           }
           Write-Host "SDL2 64-bit configurado com sucesso em third_party/SDL2/"
 
+      - name: Download libretro cores (Windows x64)
+        shell: pwsh
+        run: |
+          $coreDir = "cores"
+          New-Item -ItemType Directory -Force -Path $coreDir | Out-Null
+          $baseUrl = "https://buildbot.libretro.com/nightly/windows/x86_64/latest"
+          # Conjunto essencial de cores (leves e populares)
+          $essentialCores = @(
+            "mgba_libretro.dll",
+            "snes9x_libretro.dll",
+            "fceumm_libretro.dll",
+            "pcsx_rearmed_libretro.dll",
+            "picodrive_libretro.dll",
+            "gambatte_libretro.dll",
+            "genesis_plus_gx_libretro.dll",
+            "mednafen_pce_fast_libretro.dll",
+            "mednafen_ngp_libretro.dll",
+            "handy_libretro.dll",
+            "stella2014_libretro.dll",
+            "prosystem_libretro.dll"
+          )
+          foreach ($core in $essentialCores) {
+            $url = "$baseUrl/$core.zip"
+            $zipPath = "$coreDir/$core.zip"
+            Write-Host "Baixando $core..."
+            try {
+              Invoke-WebRequest -Uri $url -OutFile $zipPath -ErrorAction Stop
+              Expand-Archive -Path $zipPath -DestinationPath $coreDir -Force
+              Remove-Item $zipPath
+              Write-Host "  OK: $core"
+            } catch {
+              Write-Warning "  Falhou: $core ($($_.Exception.Message))"
+            }
+          }
+          # Cores maiores (opcionais - comentado para não estourar tempo/tamanho)
+          # $largeCores = @("citra_libretro.dll","dolphin_libretro.dll","mupen64plus_next_libretro.dll","pcsx2_libretro.dll","ppsspp_libretro.dll","melondsds_libretro.dll")
+          Write-Host "=== Cores baixados ==="
+          Get-ChildItem $coreDir -Filter "*.dll" | Format-Table Name, Length
+
       - name: Debug SDL2 structure
         shell: pwsh
         run: |
@@ -201,6 +240,41 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y g++ libsdl2-dev libcurl4-openssl-dev
+
+      - name: Download libretro cores (Linux x64)
+        run: |
+          mkdir -p cores
+          baseUrl="https://buildbot.libretro.com/nightly/linux/x86_64/latest"
+          # Conjunto essencial de cores (leves e populares)
+          essentialCores=(
+            "mgba_libretro.so"
+            "snes9x_libretro.so"
+            "fceumm_libretro.so"
+            "pcsx_rearmed_libretro.so"
+            "picodrive_libretro.so"
+            "gambatte_libretro.so"
+            "genesis_plus_gx_libretro.so"
+            "mednafen_pce_fast_libretro.so"
+            "mednafen_ngp_libretro.so"
+            "handy_libretro.so"
+            "stella2014_libretro.so"
+            "prosystem_libretro.so"
+          )
+          for core in "${essentialCores[@]}"; do
+            echo "Baixando $core..."
+            url="$baseUrl/$core.zip"
+            if wget -q "$url" -O "cores/$core.zip"; then
+              unzip -o "cores/$core.zip" -d cores/
+              rm "cores/$core.zip"
+              echo "  OK: $core"
+            else
+              echo "  Falhou: $core"
+            fi
+          done
+          # Cores maiores (opcionais - comentado para não estourar tempo/tamanho)
+          # largeCores=("citra_libretro.so" "dolphin_libretro.so" "mupen64plus_next_libretro.so" "pcsx2_libretro.so" "ppsspp_libretro.so" "melondsds_libretro.so")
+          echo "=== Cores baixados ==="
+          ls -lh cores/*.so 2>/dev/null || echo "Nenhum .so encontrado"
 
       - name: Build Linux
         run: |
