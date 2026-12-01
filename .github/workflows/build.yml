@@ -16,15 +16,22 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
 
       - name: Install Zig
-        uses: goto-bus-stop/setup-zig@v2
-        with:
-          version: 0.13.0
+        shell: pwsh
+        run: |
+          $zigVersion = "0.13.0"
+          $url = "https://ziglang.org/download/$zigVersion/zig-windows-x86_64-$zigVersion.zip"
+          Write-Host "Downloading Zig from $url"
+          Invoke-WebRequest -Uri $url -OutFile "zig.zip"
+          Expand-Archive -Path "zig.zip" -DestinationPath "$env:RUNNER_TEMP/zig" -Force
+          $zigDir = (Get-ChildItem "$env:RUNNER_TEMP/zig" -Directory | Where-Object { $_.Name -like "zig-*" }).FullName
+          Add-Content -Path $env:GITHUB_PATH -Value $zigDir
+          & "$zigDir\zig.exe" version
 
       - name: Install Python
-        uses: actions/setup-python@v5.5.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
 
@@ -148,14 +155,14 @@ jobs:
           Get-ChildItem "dist/windows-x64" | Format-Table Name, Length
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: BoxEml-windows-x64
           path: dist/windows-x64
 
       - name: Create Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2.28.0
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: |
             dist/windows-x64/BoxEml.exe
@@ -169,7 +176,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
 
       - name: Install dependencies
         run: |
@@ -198,14 +205,14 @@ jobs:
           ls -lh dist/linux-x64
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: BoxEml-linux-x64
           path: dist/linux-x64
 
       - name: Create Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2.28.0
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: |
             dist/linux-x64/BoxEml-Linux
