@@ -38,6 +38,7 @@
 - [Instalação e uso](#instalação-e-uso)
 - [Estado do projeto e contribuições](#estado-do-projeto-e-contribuições)
 - [Licença](#licença)
+- [Segurança e DMCA](#segurança-e-dmca)
 - [Autor](#autor)
 
 ---
@@ -266,9 +267,15 @@ chmod +x BoxEml-Linux
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a **MIT License** — veja o arquivo [LICENSE](LICENSE) para detalhes.
+Este projeto está licenciado sob a **GNU General Public License v3.0 (ou posterior)** — veja o arquivo [LICENSE](LICENSE) para detalhes.
 
-### Licenças de terceiros (vendored em `third_party/` e `licenses/`)
+> **Por que GPL-3.0?** O frontend carrega dinamicamente núcleos libretro licenciados sob GPL-2.0/3.0 (LRPS2, Dolphin, PPSSPP, Citra, melonDS, mupen64plus_next, etc.). Para distribuição combinada em conformidade, o frontend adota GPL-3.0 (compatível com GPL-2.0 via cláusula "ou posterior" e MPL-2.0 via upgrade §3.3).
+
+### Licenças de terceiros (detalhadas)
+
+Consulte **[LICENSES-THIRD-PARTY.md](LICENSES-THIRD-PARTY.md)** para a lista completa com versões, repositórios upstream e textos das licenças.
+
+Resumo rápido:
 
 | Dependência | Licença | Uso |
 | :--- | :--- | :--- |
@@ -280,17 +287,25 @@ Este projeto está licenciado sob a **MIT License** — veja o arquivo [LICENSE]
 | Dolphin | GPL-2.0 | Núcleo Wii/GC |
 | PPSSPP | GPL-2.0 | Núcleo PSP |
 | Citra | GPL-2.0 | Núcleo 3DS |
-| Snes9x | Licença própria (não-comercial) | Núcleo SNES |
+| Snes9x | Própria (não-comercial) | Núcleo SNES |
 | mednafen_* | GPL-2.0 | Núcleos PCE, NGP, etc. |
 | miniz | MIT | Compressão ZIP |
-| stb_image / stb_image_write | MIT (public domain) | Imagens |
+| stb_image / stb_image_write | MIT / Public Domain | Imagens |
 | nlohmann/json | MIT | JSON |
 | rcheevos | MIT | RetroAchievements |
 | libretro.h / libretro-common | MIT | API libretro |
 | picosha2 | MIT | SHA-256 |
 | zlib (via miniz) | zlib | Compressão |
 
-> **Nota:** Núcleos GPL exigem que o binário final do emulador seja distribuído sob GPL quando vinculados. O código do frontend (MIT) é compatível, mas a distribuição combinada segue a licença mais restritiva dos núcleos incluídos.
+> **Nota sobre Snes9x:** licença proíbe uso comercial. Este projeto é não-comercial. Se houver monetização futura, remova o núcleo Snes9x ou negocie licença.
+
+---
+
+## 🛡️ Segurança e DMCA
+
+- **Vulnerabilidades**: veja [SECURITY.md](SECURITY.md) para relato responsável
+- **Direitos autorais / DMCA**: política em [SECURITY.md](SECURITY.md#política-dmca--direitos-autorais)
+- **Anti-circunvenção**: este projeto não implementa descriptografia de proteção de cópia
 
 ---
 
@@ -300,9 +315,12 @@ Este projeto está licenciado sob a **MIT License** — veja o arquivo [LICENSE]
 
 - GitHub: https://github.com/joaorizzo0112/BoxEml
 - Issues: https://github.com/joaorizzo0112/BoxEml/issues
+- Segurança/DMCA: security@boxemulator.dev
 
 ---
 
 <div align="center">
-  <sub>Box Emulator © 2026 João Rizzo. Licenciado sob MIT.</sub>
+  <sub>Box Emulator © 2026 João Rizzo. Licenciado sob GPL-3.0-or-later.</sub>
+  <br>
+  <sub>Veja <a href="LICENSES-THIRD-PARTY.md">LICENSES-THIRD-PARTY.md</a> para licenças de terceiros.</sub>
 </div>

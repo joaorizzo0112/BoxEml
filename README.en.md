@@ -38,6 +38,7 @@
 - [Installation & Usage](#installation--usage)
 - [Project Status & Contributing](#project-status--contributing)
 - [License](#license)
+- [Security & DMCA](#security--dmca)
 - [Author](#author)
 
 ---
@@ -266,9 +267,15 @@ chmod +x BoxEml-Linux
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
+This project is licensed under the **GNU General Public License v3.0 (or later)** — see [LICENSE](LICENSE) for details.
 
-### Third-Party Licenses (vendored in `third_party/` and `licenses/`)
+> **Why GPL-3.0?** The frontend dynamically loads libretro cores licensed under GPL-2.0/3.0 (LRPS2, Dolphin, PPSSPP, Citra, melonDS, mupen64plus_next, etc.). For compliant combined distribution, the frontend adopts GPL-3.0 (compatible with GPL-2.0 via "or later" clause and MPL-2.0 via upgrade §3.3).
+
+### Third-Party Licenses (detailed)
+
+See **[LICENSES-THIRD-PARTY.md](LICENSES-THIRD-PARTY.md)** for the complete list with versions, upstream repositories, and license texts.
+
+Quick summary:
 
 | Dependency | License | Use |
 | :--- | :--- | :--- |
@@ -283,14 +290,22 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE) fo
 | Snes9x | Custom (non-commercial) | SNES core |
 | mednafen_* | GPL-2.0 | PCE, NGP, etc. cores |
 | miniz | MIT | ZIP compression |
-| stb_image / stb_image_write | MIT (public domain) | Images |
+| stb_image / stb_image_write | MIT / Public Domain | Images |
 | nlohmann/json | MIT | JSON |
 | rcheevos | MIT | RetroAchievements |
 | libretro.h / libretro-common | MIT | libretro API |
 | picosha2 | MIT | SHA-256 |
 | zlib (via miniz) | zlib | Compression |
 
-> **Note:** GPL cores require the final emulator binary to be distributed under GPL when linked. The frontend code (MIT) is compatible, but combined distribution follows the most restrictive license of included cores.
+> **Note on Snes9x:** license prohibits commercial use. This project is non-commercial. If monetized in the future, remove Snes9x core or negotiate license.
+
+---
+
+## 🛡️ Security & DMCA
+
+- **Vulnerabilities**: see [SECURITY.md](SECURITY.md) for responsible disclosure
+- **Copyright / DMCA**: policy in [SECURITY.md](SECURITY.md#dmca--copyright-policy)
+- **Anti-circumvention**: this project does not implement copy-protection decryption
 
 ---
 
@@ -300,9 +315,12 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE) fo
 
 - GitHub: https://github.com/joaorizzo0112/BoxEml
 - Issues: https://github.com/joaorizzo0112/BoxEml/issues
+- Security/DMCA: security@boxemulator.dev
 
 ---
 
 <div align="center">
-  <sub>Box Emulator © 2026 João Rizzo. Licensed under MIT.</sub>
+  <sub>Box Emulator © 2026 João Rizzo. Licensed under GPL-3.0-or-later.</sub>
+  <br>
+  <sub>See <a href="LICENSES-THIRD-PARTY.md">LICENSES-THIRD-PARTY.md</a> for third-party licenses.</sub>
 </div>
