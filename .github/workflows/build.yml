@@ -38,7 +38,7 @@ jobs:
           Invoke-WebRequest -Uri $url -OutFile $archive
           Write-Host "Extracting..."
           tar -xzf $archive
-          
+
           # Find the extracted directory (name may vary)
           $extractedDirs = Get-ChildItem -Directory | Where-Object { $_.Name -like "SDL2*" }
           if ($extractedDirs.Count -eq 0) {
@@ -48,28 +48,46 @@ jobs:
           }
           $extractedDir = $extractedDirs[0].FullName
           Write-Host "Diretório extraído encontrado: $extractedDir"
-          
-          # Verificar estrutura
-          $includePath = Join-Path $extractedDir "include"
-          $libPath = Join-Path $extractedDir "lib\x64"
-          if (-not (Test-Path $includePath)) {
-            Write-Error "Diretório include não encontrado em $extractedDir"
+
+          # Recursivamente encontrar diretórios include e lib/x64
+          Write-Host "Procurando diretório include..."
+          $includeDirs = Get-ChildItem -Path $extractedDir -Recurse -Directory | Where-Object { $_.Name -eq "include" }
+          if ($includeDirs.Count -eq 0) {
+            Write-Error "Diretório 'include' não encontrado em nenhum nível!"
             Get-ChildItem $extractedDir -Recurse | Format-Table FullName
             exit 1
           }
-          if (-not (Test-Path $libPath)) {
-            Write-Error "Diretório lib\x64 não encontrado em $extractedDir"
+          $includePath = $includeDirs[0].FullName
+          Write-Host "Encontrado include em: $includePath"
+
+          Write-Host "Procurando diretório lib/x64..."
+          $libDirs = Get-ChildItem -Path $extractedDir -Recurse -Directory | Where-Object { $_.FullName -like "*lib*x64*" -or $_.FullName -like "*lib*mingw*x64*" }
+          if ($libDirs.Count -eq 0) {
+            # Tentar buscar apenas lib que contenha x64
+            $libDirs = Get-ChildItem -Path $extractedDir -Recurse -Directory | Where-Object { $_.Name -eq "x64" -and $_.Parent.Name -eq "lib" }
+          }
+          if ($libDirs.Count -eq 0) {
+            Write-Error "Diretório 'lib/x64' não encontrado!"
             Get-ChildItem $extractedDir -Recurse | Format-Table FullName
             exit 1
           }
-          
+          $libPath = $libDirs[0].FullName
+          Write-Host "Encontrado lib/x64 em: $libPath"
+
+          # Verificar se libSDL2.dll.a existe no libPath
+          if (-not (Test-Path (Join-Path $libPath "libSDL2.dll.a"))) {
+            Write-Error "libSDL2.dll.a não encontrado em $libPath"
+            Get-ChildItem $libPath | Format-Table FullName
+            exit 1
+          }
+
           # Copiar para third_party/SDL2/ (estrutura esperada pelo build.py)
           New-Item -ItemType Directory -Force -Path "third_party/SDL2/include" | Out-Null
           New-Item -ItemType Directory -Force -Path "third_party/SDL2/lib" | Out-Null
           Copy-Item -Path (Join-Path $includePath "*") -Destination "third_party/SDL2/include/" -Recurse -Force
           Copy-Item -Path (Join-Path $libPath "*") -Destination "third_party/SDL2/lib/" -Recurse -Force
-          
-          # Verificar se libSDL2.dll.a existe
+
+          # Verificar se libSDL2.dll.a existe no destino
           if (-not (Test-Path "third_party/SDL2/lib/libSDL2.dll.a")) {
             Write-Error "libSDL2.dll.a não encontrado após cópia!"
             Get-ChildItem "third_party/SDL2/lib" -Recurse | Format-Table FullName
