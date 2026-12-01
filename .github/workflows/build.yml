@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
 
       - name: Install Zig
         uses: goto-bus-stop/setup-zig@v2
@@ -24,7 +24,7 @@ jobs:
           version: 0.13.0
 
       - name: Install Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v5.5.0
         with:
           python-version: '3.11'
 
@@ -78,7 +78,7 @@ jobs:
             Write-Error "lib não encontrado em $arch64Root"
             exit 1
           }
-          
+
           # Verificar se libSDL2.dll.a existe
           if (-not (Test-Path (Join-Path $libPath "libSDL2.dll.a"))) {
             Write-Error "libSDL2.dll.a não encontrado em $libPath"
@@ -123,14 +123,14 @@ jobs:
           python tools/build.py --target windows --zig zig
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: BoxEml-windows-x64
           path: BoxEml.exe
 
       - name: Create Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.28.0
         with:
           files: BoxEml.exe
           generate_release_notes: true
@@ -142,7 +142,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
 
       - name: Install dependencies
         run: |
@@ -154,14 +154,14 @@ jobs:
           python3 tools/build.py --target native
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: BoxEml-linux-x64
           path: BoxEml-Linux
 
       - name: Create Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.28.0
         with:
           files: BoxEml-Linux
           generate_release_notes: true
