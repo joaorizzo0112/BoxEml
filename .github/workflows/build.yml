@@ -49,37 +49,59 @@ jobs:
           $extractedDir = $extractedDirs[0].FullName
           Write-Host "Diretório extraído encontrado: $extractedDir"
 
-          # Recursivamente encontrar diretórios include e lib/x64
-          Write-Host "Procurando diretório include..."
-          $includeDirs = Get-ChildItem -Path $extractedDir -Recurse -Directory | Where-Object { $_.Name -eq "include" }
-          if ($includeDirs.Count -eq 0) {
-            Write-Error "Diretório 'include' não encontrado em nenhum nível!"
-            Get-ChildItem $extractedDir -Recurse | Format-Table FullName
-            exit 1
-          }
-          $includePath = $includeDirs[0].FullName
-          Write-Host "Encontrado include em: $includePath"
+          # Mostrar estrutura completa para debug
+          Write-Host "=== Estrutura completa do archive ==="
+          Get-ChildItem $extractedDir -Recurse -Directory | Format-Table FullName
 
-          Write-Host "Procurando diretório lib/x64..."
-          $libDirs = Get-ChildItem -Path $extractedDir -Recurse -Directory | Where-Object { $_.FullName -like "*lib*x64*" -or $_.FullName -like "*lib*mingw*x64*" }
-          if ($libDirs.Count -eq 0) {
-            # Tentar buscar apenas lib que contenha x64
-            $libDirs = Get-ChildItem -Path $extractedDir -Recurse -Directory | Where-Object { $_.Name -eq "x64" -and $_.Parent.Name -eq "lib" }
-          }
-          if ($libDirs.Count -eq 0) {
-            Write-Error "Diretório 'lib/x64' não encontrado!"
-            Get-ChildItem $extractedDir -Recurse | Format-Table FullName
+          # Encontrar TODOS os diretórios 'include' e escolher o x86_64 (64-bit)
+          Write-Host "Procurando diretórios include..."
+          $allIncludeDirs = Get-ChildItem -Path $extractedDir -Recurse -Directory | Where-Object { $_.Name -eq "include" }
+          if ($allIncludeDirs.Count -eq 0) {
+            Write-Error "Nenhum diretório 'include' encontrado!"
             exit 1
           }
-          $libPath = $libDirs[0].FullName
-          Write-Host "Encontrado lib/x64 em: $libPath"
 
-          # Verificar se libSDL2.dll.a existe no libPath
-          if (-not (Test-Path (Join-Path $libPath "libSDL2.dll.a"))) {
-            Write-Error "libSDL2.dll.a não encontrado em $libPath"
-            Get-ChildItem $libPath | Format-Table FullName
+          # Preferir include que esteja em caminho x86_64 (64-bit)
+          $includePath = $null
+          foreach ($dir in $allIncludeDirs) {
+            if ($dir.FullName -like "*x86_64*" -or $dir.FullName -like "*x64*" -or $dir.FullName -like "*w64*") {
+              $includePath = $dir.FullName
+              Write-Host "Encontrado include 64-bit em: $includePath"
+              break
+            }
+          }
+          # Fallback: primeiro include encontrado
+          if (-not $includePath) {
+            $includePath = $allIncludeDirs[0].FullName
+            Write-Host "AVISO: Usando include padrão (pode ser 32-bit): $includePath"
+          }
+
+          # Encontrar TODOS os diretórios lib que contenham libSDL2.dll.a
+          Write-Host "Procurando libSDL2.dll.a..."
+          $libFiles = Get-ChildItem -Path $extractedDir -Recurse -File | Where-Object { $_.Name -eq "libSDL2.dll.a" }
+          if ($libFiles.Count -eq 0) {
+            Write-Error "Nenhum libSDL2.dll.a encontrado no archive!"
             exit 1
           }
+
+          # Preferir libSDL2.dll.a que esteja em caminho x86_64/x64 (64-bit)
+          $libPath = $null
+          foreach ($file in $libFiles) {
+            $parentDir = $file.DirectoryName
+            if ($parentDir -like "*x86_64*" -or $parentDir -like "*x64*" -or $parentDir -like "*w64*") {
+              $libPath = $parentDir
+              Write-Host "Encontrado libSDL2.dll.a 64-bit em: $libPath"
+              break
+            }
+          }
+          # Fallback: primeiro libSDL2.dll.a encontrado
+          if (-not $libPath) {
+            $libPath = $libFiles[0].DirectoryName
+            Write-Host "AVISO: Usando libSDL2.dll.a padrão (pode ser 32-bit): $libPath"
+          }
+
+          Write-Host "Include path final: $includePath"
+          Write-Host "Lib path final: $libPath"
 
           # Copiar para third_party/SDL2/ (estrutura esperada pelo build.py)
           New-Item -ItemType Directory -Force -Path "third_party/SDL2/include" | Out-Null
