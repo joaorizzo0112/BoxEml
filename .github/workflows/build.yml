@@ -147,7 +147,7 @@ jobs:
         run: |
           python tools/build.py --target windows --zig zig
 
-      - name: Package Windows (exe + SDL2.dll + assets)
+      - name: Package Windows (exe + SDL2.dll + assets + cores)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "dist/windows-x64" | Out-Null
@@ -158,6 +158,12 @@ jobs:
             Write-Host "assets/ copiado"
           } else {
             Write-Warning "pasta assets/ não encontrada no workspace"
+          }
+          if (Test-Path "cores") {
+            Copy-Item "cores" "dist/windows-x64/" -Recurse -Force
+            Write-Host "cores/ copiado"
+          } else {
+            Write-Warning "pasta cores/ não encontrada no workspace — núcleos libretro não serão incluídos"
           }
           Compress-Archive -Path "dist/windows-x64/*" -DestinationPath "dist/BoxEml-windows-x64.zip" -Force
           Write-Host "=== Pacote Windows ==="
@@ -200,7 +206,7 @@ jobs:
         run: |
           python3 tools/build.py --target native
 
-      - name: Package Linux (binary + SDL2 runtime + assets)
+      - name: Package Linux (binary + SDL2 runtime + assets + cores)
         run: |
           mkdir -p dist/linux-x64
           cp BoxEml-Linux dist/linux-x64/
@@ -218,7 +224,13 @@ jobs:
           else
             echo "AVISO: pasta assets/ não encontrada no workspace" >&2
           fi
-          tar -czf dist/BoxEml-linux-x64.tar.gz -C dist/linux-x64 BoxEml-Linux libSDL2-2.0.so.0 assets
+          if [ -d "cores" ]; then
+            cp -r cores dist/linux-x64/
+            echo "cores/ copiado"
+          else
+            echo "AVISO: pasta cores/ não encontrada no workspace — núcleos libretro não serão incluídos" >&2
+          fi
+          tar -czf dist/BoxEml-linux-x64.tar.gz -C dist/linux-x64 BoxEml-Linux libSDL2-2.0.so.0 assets cores
           echo "=== Dependências do binário ==="
           ldd dist/linux-x64/BoxEml-Linux || true
           echo "=== Pacote Linux ==="
