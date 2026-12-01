@@ -1,0 +1,23 @@
+# Auto detect text files and enforce CRLF on Windows
+* text=auto eol=crlf
+# Force LF for scripts, configs, docs (cross-platform consistency)
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.inc text eol=lf
+*.ld text eol=lf
+*.s text eol=lf
+# Binary assets (never convert line endings)
+*.png binary
+*.ico binary
+*.ttf binary
+*.zip binary
+*.tar.gz binary
+*.dll binary
+*.so binary
+*.exe binary
+# Large binaries → Git LFS

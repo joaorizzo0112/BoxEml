@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+*.res
+*.elf
+*.gba
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Release binaries (distribute via GitHub Releases instead)
+# BoxEml.exe
+# BoxEml-Linux
+# SDL2.dll
+# cores/*.dll
+# cores/*.so

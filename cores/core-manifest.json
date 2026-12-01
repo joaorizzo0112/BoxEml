@@ -1,0 +1,427 @@
+{
+  "version": "0.12.0",
+  "core_api": 1,
+  "systems": 25,
+  "cores": [
+    {
+      "id": "mgba",
+      "name": "mGBA",
+      "version": "0.11-212-7a12d6d",
+      "need_fullpath": false,
+      "source": {
+        "repository": "libretro/mgba",
+        "commit": "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+        "archive": "mGBA-7a12d6d-source.tar.gz"
+      },
+      "files": [
+        {
+          "file": "mgba_libretro.dll",
+          "bytes": 3045973,
+          "sha256": "d775ecef6da1da5489ff2e0a37c13826b510c73711f89e78cb8d757c6f8c1426"
+        },
+        {
+          "file": "mgba_libretro.so",
+          "bytes": 3314664,
+          "sha256": "c840f305825d07c9bec7a6ec18841073c4b539fd234f73623474f97c507f1cdc"
+        }
+      ]
+    },
+    {
+      "id": "gearsystem",
+      "name": "Gearsystem",
+      "version": "1bd547250831",
+      "need_fullpath": false,
+      "source": {
+        "id": "gearsystem",
+        "repository": "drhelius/Gearsystem",
+        "commit": "1bd547250831111b512f80b59d00c2f1b90ba03e",
+        "archive": "gearsystem-1bd547250831-source.tar.gz",
+        "source_sha256": "5f4c83e052ee8cbe5f204345d5ae79b29516adf54626a02befd2f07754213688"
+      },
+      "files": [
+        {
+          "file": "gearsystem_libretro.dll",
+          "bytes": 872960,
+          "sha256": "3f184dfddd8cc772779629e50a9e995b0ba2cf98cc5076e90af83c765e129a51"
+        },
+        {
+          "file": "gearsystem_libretro.so",
+          "bytes": 570952,
+          "sha256": "5c5605f17a37f08c3af35750e8cf2ad33070b18a2b6b8c902070cabe4af73d9f"
+        }
+      ]
+    },
+    {
+      "id": "fceumm",
+      "name": "FCEUmm",
+      "version": "(SVN)77468e568d9f",
+      "need_fullpath": true,
+      "source": {
+        "id": "fceumm",
+        "repository": "libretro/libretro-fceumm",
+        "commit": "77468e568d9fe9c48d684ca911f1a3fe7259fdf7",
+        "archive": "fceumm-77468e568d9f-source.tar.gz",
+        "source_sha256": "1e4f9855ff9fac48ead5177e559a9714aad25fa84b45dfa68b518224760abcab"
+      },
+      "files": [
+        {
+          "file": "fceumm_libretro.dll",
+          "bytes": 4125696,
+          "sha256": "f01e020e93331b7103389a3d963cb39d76ae64e5a58e7c7835b1a6cff8136f44"
+        },
+        {
+          "file": "fceumm_libretro.so",
+          "bytes": 4736704,
+          "sha256": "75434a7a0be406830d5fa056ccadfe50e46d49d6b19d098dc493985c5b64d34c"
+        }
+      ]
+    },
+    {
+      "id": "snes9x",
+      "name": "Snes9x",
+      "version": "1.63204ea1c0b851",
+      "need_fullpath": false,
+      "source": {
+        "id": "snes9x",
+        "repository": "libretro/snes9x",
+        "commit": "204ea1c0b851f960cbf223075eb1c25641cb483c",
+        "archive": "snes9x-204ea1c0b851-source.tar.gz",
+        "source_sha256": "506b07a775401f9357258fdae0fb0638a6e0f82093657d294aa51c046dcee67c"
+      },
+      "files": [
+        {
+          "file": "snes9x_libretro.dll",
+          "bytes": 3252736,
+          "sha256": "b66ed931376ea120f0e811045c2b622f8762044e8f295975f78386acd91e16ba"
+        },
+        {
+          "file": "snes9x_libretro.so",
+          "bytes": 3330064,
+          "sha256": "b009087f01d913f8c73a226a4b841ce3ed8bfd41c3b2dcbf639550be6ef6b805"
+        }
+      ]
+    },
+    {
+      "id": "stella2014",
+      "name": "Stella 2014",
+      "version": "3.9.37d1361e407e6",
+      "need_fullpath": false,
+      "source": {
+        "id": "stella2014",
+        "repository": "libretro/stella2014-libretro",
+        "commit": "7d1361e407e63f29e52892655069e5fb4096e691",
+        "archive": "stella2014-7d1361e407e6-source.tar.gz",
+        "source_sha256": "c0f5e53f3c21e7760e434784634d44a02e57a30917da5279cfd3add4736afd82"
+      },
+      "files": [
+        {
+          "file": "stella2014_libretro.dll",
+          "bytes": 2147328,
+          "sha256": "a4897cb458d1a5b06290fc092f35cb7ba25f42c1656764af7753ea676410f6a6"
+        },
+        {
+          "file": "stella2014_libretro.so",
+          "bytes": 3196896,
+          "sha256": "45816f26dd08aecfb258b7dbb44a0b65b00d41625ddbdac2db24b5c175840931"
+        }
+      ]
+    },
+    {
+      "id": "prosystem",
+      "name": "ProSystem",
+      "version": "1.3e8a88014287c7",
+      "need_fullpath": false,
+      "source": {
+        "id": "prosystem",
+        "repository": "libretro/prosystem-libretro",
+        "commit": "8a88014287c7a01cd568067e5a557d0a2b2a051f",
+        "archive": "prosystem-8a88014287c7-source.tar.gz",
+        "source_sha256": "23401c8b104ef24db111bbc4b13e37f224ffe16febfb89c704c70cdb269603bc"
+      },
+      "files": [
+        {
+          "file": "prosystem_libretro.dll",
+          "bytes": 333824,
+          "sha256": "94127bb852f0a368dfd9752fdce32526024ee0cd7153233aed258ba2c4f66506"
+        },
+        {
+          "file": "prosystem_libretro.so",
+          "bytes": 222624,
+          "sha256": "c5e52a718e7863cf826e0bcf0ff4c0114374910aedbbddf528d2d9fdd72a18b2"
+        }
+      ]
+    },
+    {
+      "id": "handy",
+      "name": "Handy",
+      "version": "0.97bc55d462f0b2",
+      "need_fullpath": false,
+      "source": {
+        "id": "handy",
+        "repository": "libretro/libretro-handy",
+        "commit": "bc55d462f0b2d6b073ea93dc552ebd73cec60fd1",
+        "archive": "handy-bc55d462f0b2-source.tar.gz",
+        "source_sha256": "65ad333df22aab7f3c8156c21ffd0b8da1ef09c7a7f1775df964b89986aa7324"
+      },
+      "files": [
+        {
+          "file": "handy_libretro.dll",
+          "bytes": 1116672,
+          "sha256": "debe16e3544b3e6acbf329ad974fde61cf152e4e953efa593d19c9f6cdbdafb6"
+        },
+        {
+          "file": "handy_libretro.so",
+          "bytes": 922104,
+          "sha256": "8ba4c95da0ada6cc8007e95c37dd35b6d3159858e4a4387da99b4b238be745ec"
+        }
+      ]
+    },
+    {
+      "id": "mednafen_ngp",
+      "name": "Beetle NeoPop",
+      "version": "v1.29.0.0a50d5ac288a8",
+      "need_fullpath": true,
+      "source": {
+        "id": "mednafen_ngp",
+        "repository": "libretro/beetle-ngp-libretro",
+        "commit": "a50d5ac288a81f2104ddf43195a4efdd15c72227",
+        "archive": "mednafen_ngp-a50d5ac288a8-source.tar.gz",
+        "source_sha256": "ffeabf2a357548f3a55423d542c31bb1e08571d81d7104f8213df3bfa2eb9c9f"
+      },
+      "files": [
+        {
+          "file": "mednafen_ngp_libretro.dll",
+          "bytes": 549888,
+          "sha256": "6172f1aeccdb9e6612f3c58f8a69c87c2053b21f5d6553a1a7fe11e3f5dc3fed"
+        },
+        {
+          "file": "mednafen_ngp_libretro.so",
+          "bytes": 377040,
+          "sha256": "9e97fc39f0221c847ceda716683364896020cc16c92468b143a3d91d5bacb64a"
+        }
+      ]
+    },
+    {
+      "id": "mednafen_pce_fast",
+      "name": "Beetle PCE Fast",
+      "version": "v1.31.0.0",
+      "need_fullpath": true,
+      "source": {
+        "id": "mednafen_pce_fast",
+        "repository": "libretro/beetle-pce-fast-libretro",
+        "commit": "2de1ce1c3f237b161c126c54ba407990bb86d1e9",
+        "archive": "mednafen_pce_fast-2de1ce1c3f23-source.tar.gz",
+        "source_sha256": "6a6846f6d3b25d5883b23a80b78ea968127b306c36e21c9499a3b5be00f6831a"
+      },
+      "files": [
+        {
+          "file": "mednafen_pce_fast_libretro.dll",
+          "bytes": 4013056,
+          "sha256": "35d21112ad035e4e91d8021bb4fd26a2aebda28104ecddcc171ec0c62e7dde74"
+        },
+        {
+          "file": "mednafen_pce_fast_libretro.so",
+          "bytes": 4609560,
+          "sha256": "25e65ea4bfb9fe756c01cf03ef3a7ff48abb5e9bed8da5b4a64f1e3ffb64cd0f"
+        }
+      ]
+    },
+    {
+      "id": "picodrive",
+      "name": "PicoDrive",
+      "version": "2.05-1890c29",
+      "need_fullpath": true,
+      "source": {
+        "repository": "libretro/picodrive",
+        "commit": "1890c2932234c9d30f4cd3851d02228baae8f09e",
+        "archive": "picodrive-1890c29-source.tar.gz",
+        "source_sha256": "443ef642010938575c11bbb7ab37b398afba49a2defc845c2bd151275a5bc4a3"
+      },
+      "files": [
+        {
+          "file": "picodrive_libretro.dll",
+          "bytes": 2086451,
+          "sha256": "e4412536061b001d55139fd262b0e244c0c13ad3368bbd4e79508b70df0f4474",
+          "origin": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/picodrive_libretro.dll.zip"
+        },
+        {
+          "file": "picodrive_libretro.so",
+          "bytes": 2040336,
+          "sha256": "fd4010afa91f69d3c61be49c95e14a5c37117c4d0899d3e593ccc4339c1417d5",
+          "origin": "https://buildbot.libretro.com/nightly/linux/x86_64/latest/picodrive_libretro.so.zip"
+        }
+      ]
+    },
+    {
+      "id": "dolphin",
+      "name": "dolphin-emu",
+      "version": "build 2025-11-19",
+      "linux_version": "2609.0.168+0863ee3700",
+      "need_fullpath": true,
+      "source": {
+        "repository": "libretro/dolphin",
+        "commit": "fd1aca3af7db75504ed7512406d8a4cf4187110a",
+        "note": "Última revisão do ramo no horário do build Windows. O executável distribuído não incorpora um SHA verificável."
+      },
+      "files": [
+        {
+          "file": "dolphin_libretro.dll",
+          "bytes": 21814137,
+          "sha256": "0812286e719e9e156a1cd3b7246c417d3b51d88ee4bf46120553a83c46eb11c0"
+        },
+        {
+          "file": "dolphin_libretro.so",
+          "bytes": 15966184,
+          "sha256": "4e6c023c11f22aad10195f603a21020dd66695d95f71aa25f7c31591ff2f9c45"
+        }
+      ],
+      "bundled_0_9": true
+    },
+    {
+      "id": "mupen64plus_next",
+      "name": "Mupen64Plus-Next",
+      "version": "2.8-Vulkan 680e033",
+      "linux_version": "3.0-Vulkan 15bada8",
+      "need_fullpath": false,
+      "source": {
+        "repository": "libretro/mupen64plus-libretro-nx",
+        "commit": "680e033fc8ed1a49df7b156d97164e0050ee13bc"
+      },
+      "files": [
+        {
+          "file": "mupen64plus_next_libretro.dll",
+          "bytes": 8031485,
+          "sha256": "bd9146900abe380878e7c054a60eaf426779438c230bf5856f99b88847d7dd30"
+        },
+        {
+          "file": "mupen64plus_next_libretro.so",
+          "bytes": 7554344,
+          "sha256": "26f2b4ec722558d77bc9e1582e62ab80c84190bb20dfadc48a148e6210c8775e"
+        }
+      ],
+      "bundled_0_9": true
+    },
+    {
+      "id": "pcsx_rearmed",
+      "name": "PCSX-ReARMed",
+      "version": "r25 228c14e-box094",
+      "linux_version": "r25 228c14e-box094",
+      "need_fullpath": true,
+      "source": {
+        "repository": "notaz/pcsx_rearmed",
+        "commit": "228c14e10e9a8fae0ead8adf30daad2cdd8655b9",
+        "patch": "licenses/modern-sources/pcsx_rearmed-box094.patch",
+        "build": "tools/build_ps1.py"
+      },
+      "files": [
+        {
+          "file": "pcsx_rearmed_libretro.dll",
+          "bytes": 1552384,
+          "sha256": "73431c777e5d7df5358046be564c0bcc121818d8732b0670dbae3e55293c3636"
+        },
+        {
+          "file": "pcsx_rearmed_libretro.so",
+          "bytes": 2218568,
+          "sha256": "e21f22b36b82c13c5efee5c40130c04e5f80f2faf48755cad66077b7b44fe44f"
+        }
+      ],
+      "bundled_0_9": true
+    },
+    {
+      "id": "pcsx2",
+      "name": "LRPS2",
+      "version": "LRPS2 14d19f8",
+      "linux_version": "v2.0.0-b69dbb3",
+      "need_fullpath": true,
+      "source": {
+        "repository": "libretro/parallel-ps2",
+        "commit": "14d19f8339e3646b645c1c33e612b1888e632145"
+      },
+      "files": [
+        {
+          "file": "pcsx2_libretro.dll",
+          "bytes": 8512512,
+          "sha256": "e680496e7966ab9e8846908fea82cfc775fab382375c260fd49e5fd26e575f0d"
+        },
+        {
+          "file": "pcsx2_libretro.so",
+          "bytes": 10030672,
+          "sha256": "37e149d8463a1385380b791f0b2c3319d3099193b7fc7f79e95384bfa19c2f9c"
+        }
+      ],
+      "bundled_0_9": true
+    },
+    {
+      "id": "melondsds",
+      "name": "melonDS DS",
+      "version": "1.2.0",
+      "linux_version": "1.4.0",
+      "need_fullpath": false,
+      "source": {
+        "repository": "JesseTG/melonds-ds",
+        "commit": "33c48260402865ef77667487528efd5ca7ce1233"
+      },
+      "files": [
+        {
+          "file": "melondsds_libretro.dll",
+          "bytes": 4846263,
+          "sha256": "e4c3b13ccec6bbea4ea2c0ad6b29d79dd602677c230c6f9acfa3014dc3436739"
+        },
+        {
+          "file": "melondsds_libretro.so",
+          "bytes": 5381936,
+          "sha256": "3a2533677b458e1f2199748a001465a95c7a2e5f8b725ba054e1db93ebe39b77"
+        }
+      ],
+      "bundled_0_9": true
+    },
+    {
+      "id": "citra",
+      "name": "Citra",
+      "version": "5263fae",
+      "linux_version": "a0483e9",
+      "need_fullpath": true,
+      "source": {
+        "repository": "libretro/citra",
+        "commit": "5263fae3344e5e9af43036e0e38bec2d10fb2407"
+      },
+      "files": [
+        {
+          "file": "citra_libretro.dll",
+          "bytes": 27064749,
+          "sha256": "e0d81f22c6b57010d40fa855e0c80e9cdd691ea0e9d6b0cfd84805ea6f4717fb"
+        },
+        {
+          "file": "citra_libretro.so",
+          "bytes": 32976240,
+          "sha256": "8a774def09da9c5be8e30177c89f3f3eff6f4858f65b8f97435765eebb20d5a1"
+        }
+      ],
+      "bundled_0_9": true
+    },
+    {
+      "id": "ppsspp",
+      "name": "PPSSPP",
+      "version": "55d8795",
+      "need_fullpath": true,
+      "source": {
+        "repository": "hrydgard/ppsspp",
+        "commit": "55d87956fcdd5a93b7e0d9129c357cbcf2089f96",
+        "archive": "ppsspp-55d87956f-full-source.tar.gz"
+      },
+      "files": [
+        {
+          "file": "ppsspp_libretro.dll",
+          "bytes": 15747072,
+          "sha256": "8110d9bec740dd9dd3626927bec655c007a9fe225cfef4d2b07abe8c97c02055"
+        },
+        {
+          "file": "ppsspp_libretro.so",
+          "bytes": 22118936,
+          "sha256": "80292cdb6fd13ee5f8a330f966f209cdf753339824b7f90b6590ed803fa7cb28"
+        }
+      ]
+    }
+  ],
+  "hardware_host": "SDL2 / OpenGL"
+}

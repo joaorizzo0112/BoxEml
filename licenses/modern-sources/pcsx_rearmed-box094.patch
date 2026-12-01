@@ -1,0 +1,57 @@
+--- a/libpcsxcore/cdriso.c
++++ b/libpcsxcore/cdriso.c
+@@ -44,7 +44,7 @@
+ #undef ftello
+ #undef rewind
+ #define ftello rftell
+-#define fseeko rfseek
++#define fseeko(stream, offset, origin) (rfseek(stream, offset, origin) < 0 ? -1 : 0)
+ #define rewind(f_) rfseek(f_, 0, SEEK_SET)
+ #endif
+ 
+--- a/include/lightning/lightning.h
++++ b/include/lightning/lightning.h
+@@ -25,7 +25,9 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#ifndef _WIN32
+ #include <pthread.h>
++#endif
+ 
+ #if defined(__hpux) && defined(__hppa__)
+ #  include <machine/param.h>
+--- a/frontend/main.c
++++ b/frontend/main.c
+@@ -11,6 +11,9 @@
+ #include <unistd.h>
+ #include <signal.h>
+ #include <time.h>
++#if defined(_WIN32) && defined(__clang__)
++#include <cpuid.h>
++#endif
+ #if !defined(_WIN32) && !defined(NO_DYLIB)
+ #include <dlfcn.h>
+ #endif
+@@ -410,7 +413,20 @@
+ 
+ static void log_wrong_cpu(void)
+ {
+-#if DO_CPU_CHECKS
++#if defined(_WIN32) && defined(__clang__)
++    unsigned a, b, c, d;
++    if (__get_cpuid(1, &a, &b, &c, &d)) {
++#ifdef __SSE2__
++        if (!(d & bit_SSE2)) SysPrintf("ERROR: compiled for sse2, which is unsupported by the CPU\n");
++#endif
++#ifdef __SSSE3__
++        if (!(c & bit_SSSE3)) SysPrintf("ERROR: compiled for ssse3, which is unsupported by the CPU\n");
++#endif
++#ifdef __SSE4_1__
++        if (!(c & bit_SSE4_1)) SysPrintf("ERROR: compiled for sse4.1, which is unsupported by the CPU\n");
++#endif
++    }
++#elif DO_CPU_CHECKS
+ 	__builtin_cpu_init();
+ 	#define CHECK_CPU(name) if (!__builtin_cpu_supports(name)) \
+ 		SysPrintf("ERROR: compiled for " name ", which is unsupported by the CPU\n")

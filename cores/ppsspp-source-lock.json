@@ -1,0 +1,141 @@
+{
+  "repository": "hrydgard/ppsspp",
+  "commit": "55d87956fcdd5a93b7e0d9129c357cbcf2089f96",
+  "archive": "ppsspp-55d87956f-full-source.tar.gz",
+  "source_sha256": "d7894cc32398c5dac42096c975d3f9f5b0ef32fefa14eb929df97e15209a1bff",
+  "submodules": [
+    {
+      "path": "libretro/libretro-common",
+      "repository": "libretro/libretro-common",
+      "commit": "4ed412f88fedd38750c898f75178b4f7d15274fb",
+      "source_sha256": "4d4e8be52a3022b82c9170bf5cea78ad6c3309d4f23d15b6390432b6452c8f54"
+    },
+    {
+      "path": "ext/armips",
+      "repository": "Kingcom/armips",
+      "commit": "62adab4ef30da765f5cf22a451eb08a59c54dc8b",
+      "source_sha256": "f7a65102febb4811a336a06e6d93c7e84cc86548182d54e1b1b4e2bffe562f56"
+    },
+    {
+      "path": "ext/glslang",
+      "repository": "hrydgard/glslang",
+      "commit": "50e0708ec3a5c16020c4f845c654b80b8edb80bd",
+      "source_sha256": "15941716c09bdb476e8eefcec24b8c8359e5e7bca3bfebe648b6a2206689c485"
+    },
+    {
+      "path": "ext/SPIRV-Cross",
+      "repository": "KhronosGroup/SPIRV-Cross",
+      "commit": "f11ba9f0b21ba8fc15153d50a2a1ae31ab1cf8f7",
+      "source_sha256": "92b0458889ed77eac9892b3be5a41e3cf716849fd90f39632e159e555abf3d03"
+    },
+    {
+      "path": "ext/discord-rpc",
+      "repository": "discordapp/discord-rpc",
+      "commit": "963aa9f3e5ce81a4682c6ca3d136cddda614db33",
+      "source_sha256": "8f4115999391f95f443615fc5b13cb2398926ac4c418d3d34ff5735f71c6faea"
+    },
+    {
+      "path": "ext/rapidjson",
+      "repository": "Tencent/rapidjson",
+      "commit": "73063f5002612c6bf64fe24f851cd5cc0d83eef9",
+      "source_sha256": "896eb817fb2bc62a0a84ca65fac3e3c385b410e6dbf70d69c411e25776663e39"
+    },
+    {
+      "path": "ext/miniupnp",
+      "repository": "miniupnp/miniupnp",
+      "commit": "27d13ca9beeb5541f5fbf11959dced03dac39972",
+      "source_sha256": "a07a32b2db1f6c5f2823847d47ba6e326b08fbcfe78690801fda9c3aeddf25a3"
+    },
+    {
+      "path": "ext/zstd",
+      "repository": "facebook/zstd",
+      "commit": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "source_sha256": "4b0bd1f0cfb25e61b9103c35f27395530ff5b4c0d2513a00fd745849e85ea52c"
+    },
+    {
+      "path": "ext/cpu_features",
+      "repository": "google/cpu_features",
+      "commit": "fd4ffc1632db7b4e763bd28ffa6fc9d761cf3587",
+      "source_sha256": "60b2e0e7adfbf40f0c69fb77ad197440a8435532285a83b19f99b4f886cca67a"
+    },
+    {
+      "path": "ext/rcheevos",
+      "repository": "RetroAchievements/rcheevos",
+      "commit": "eea6461f172d37d36b0d56568f13a505e0a9fd86",
+      "source_sha256": "b7ef4553facaf2fc05d0231e0df6d5d19ac7f140dd47fa40b396107dad5618b0"
+    },
+    {
+      "path": "ext/libchdr",
+      "repository": "rtissera/libchdr",
+      "commit": "47d794151b2b64f6aba60304e6480f4f5a2bc24b",
+      "source_sha256": "ee1131e748a2c7d7559b7054540ebe49637433901f92071560df52e369f7c7af"
+    },
+    {
+      "path": "ext/libadrenotools",
+      "repository": "hrydgard/libadrenotools",
+      "commit": "8e71ddf1370719d814fb795666ac747ac9f77149",
+      "source_sha256": "a8b00d4d13e9bf8e7f448305008173f12352d79d0b2dccd0d3d77a64b2544a82"
+    },
+    {
+      "path": "ext/OpenXR-SDK",
+      "repository": "KhronosGroup/OpenXR-SDK",
+      "commit": "be392bf6949adeeabad5082aa79d12aacbda781f",
+      "source_sha256": "f91007ec5cd5380184678cb282353a6b97b6ba2278ef4911e217472186a31762"
+    },
+    {
+      "path": "ext/lua",
+      "repository": "hrydgard/ppsspp-lua",
+      "commit": "7648485f14e8e5ee45e8e39b1eb4d3206dbd405a",
+      "source_sha256": "ee31027159979d7be564e19710e10339179992f6d663d38337e78340dd31987b"
+    },
+    {
+      "path": "ext/freetype",
+      "repository": "hrydgard/freetype",
+      "commit": "063ed27f481f0bcd3962fd468e1546739d7d285a",
+      "source_sha256": "4a973f0bc38c32d56e8233c5f855c2487f2ba5a694e01e83e2c03783716cf691"
+    },
+    {
+      "path": "ext/nanosvg",
+      "repository": "hrydgard/nanosvg",
+      "commit": "478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7",
+      "source_sha256": "0f5702795d506807c82a3d933827a3988cf4b9ffa6032cb67538de90791fc0a6"
+    },
+    {
+      "path": "ext/aemu_postoffice",
+      "repository": "Kethen/aemu_postoffice",
+      "commit": "02abf18fd161a1639d9f93c48c4c46638c7c6d15",
+      "source_sha256": "0d9fb9cc0f350ed0b3634420ff90a0fea82ce973227c250943c14d03b56ee7b0"
+    },
+    {
+      "path": "ext/oboe",
+      "repository": "google/oboe",
+      "commit": "b115f47593969fd67a21e9f63640ffef749b5067",
+      "source_sha256": "1694a9756d6b3f9385c57ef6e67e516dfd519accc3c42f3834c8f95f6c3a0301"
+    },
+    {
+      "path": "ext/armips/ext/filesystem",
+      "repository": "Kingcom/filesystem",
+      "commit": "3f1c185ab414e764c694b8171d1c4d8c5c437517",
+      "source_sha256": "cc1c5439d29031477868bdea25b68b4210dc8ed018bb63a65e708afe405db4e1"
+    },
+    {
+      "path": "ext/rapidjson/thirdparty/gtest",
+      "repository": "google/googletest",
+      "commit": "0a439623f75c029912728d80cb7f1b8b48739ca4",
+      "source_sha256": "ddab4a67d5a251228d0e5a7b8f8a85aad8129d547360401b22068459aebcb83f"
+    },
+    {
+      "path": "ext/libadrenotools/lib/linkernsbypass",
+      "repository": "hrydgard/liblinkernsbypass",
+      "commit": "6b3451824a4cc7a2859f3b2306661987d522c5e6",
+      "source_sha256": "22c3db4b80ebb1cb885a4eadf58fd9c8eae60484f114ec2d69834474d14b08c9"
+    },
+    {
+      "path": "ext/freetype/subprojects/dlg",
+      "repository": "nyorain/dlg",
+      "commit": "395ccad2c1e0daae535c4d20bb0a3f2424648e17",
+      "source_sha256": "263a4a3777d9839e34cd41db988310659e0c00eab37beb7aedd30511a460133b"
+    }
+  ],
+  "assets_sha256": "5d6a5749aef756b551fadd7da5ec22b138fb7048a7b6888c805519478c3467c1"
+}
