@@ -87,16 +87,32 @@ jobs:
           }
           Write-Host "Lib 64-bit: $libPath"
 
+          # bin está em x86_64-w64-mingw32/bin (SDL2.dll, necessário em runtime)
+          $binPath = Join-Path $arch64Root "bin"
+          if (-not (Test-Path (Join-Path $binPath "SDL2.dll"))) {
+            Write-Error "SDL2.dll não encontrado em $binPath"
+            Get-ChildItem $binPath | Format-Table FullName
+            exit 1
+          }
+          Write-Host "Bin 64-bit: $binPath"
+
           # Copiar para third_party/SDL2/ (estrutura esperada pelo build.py)
           New-Item -ItemType Directory -Force -Path "third_party/SDL2/include" | Out-Null
           New-Item -ItemType Directory -Force -Path "third_party/SDL2/lib" | Out-Null
+          New-Item -ItemType Directory -Force -Path "third_party/SDL2/bin" | Out-Null
           Copy-Item -Path (Join-Path $includePath "*") -Destination "third_party/SDL2/include/" -Recurse -Force
           Copy-Item -Path (Join-Path $libPath "*") -Destination "third_party/SDL2/lib/" -Recurse -Force
+          Copy-Item -Path (Join-Path $binPath "*") -Destination "third_party/SDL2/bin/" -Recurse -Force
 
-          # Verificar se libSDL2.dll.a existe no destino
+          # Verificar se libSDL2.dll.a e SDL2.dll existem no destino
           if (-not (Test-Path "third_party/SDL2/lib/libSDL2.dll.a")) {
             Write-Error "libSDL2.dll.a não encontrado após cópia!"
             Get-ChildItem "third_party/SDL2/lib" -Recurse | Format-Table FullName
+            exit 1
+          }
+          if (-not (Test-Path "third_party/SDL2/bin/SDL2.dll")) {
+            Write-Error "SDL2.dll não encontrado após cópia!"
+            Get-ChildItem "third_party/SDL2/bin" -Recurse | Format-Table FullName
             exit 1
           }
           Write-Host "SDL2 64-bit configurado com sucesso em third_party/SDL2/"
@@ -122,17 +138,28 @@ jobs:
         run: |
           python tools/build.py --target windows --zig zig
 
+      - name: Package Windows (exe + SDL2.dll)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "dist/windows-x64" | Out-Null
+          Copy-Item "BoxEml.exe" "dist/windows-x64/" -Force
+          Copy-Item "SDL2.dll" "dist/windows-x64/" -Force
+          Write-Host "=== Pacote Windows ==="
+          Get-ChildItem "dist/windows-x64" | Format-Table Name, Length
+
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4.6.2
         with:
           name: BoxEml-windows-x64
-          path: BoxEml.exe
+          path: dist/windows-x64
 
       - name: Create Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2.28.0
         with:
-          files: BoxEml.exe
+          files: |
+            dist/windows-x64/BoxEml.exe
+            dist/windows-x64/SDL2.dll
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -153,17 +180,36 @@ jobs:
         run: |
           python3 tools/build.py --target native
 
+      - name: Package Linux (binary + SDL2 runtime)
+        run: |
+          mkdir -p dist/linux-x64
+          cp BoxEml-Linux dist/linux-x64/
+          chmod +x dist/linux-x64/BoxEml-Linux
+          SDL2_LIB=$(ldconfig -p | grep 'libSDL2-2.0.so.0' | grep 'x86-64' | head -n1 | awk '{print $NF}')
+          if [ -z "$SDL2_LIB" ] || [ ! -f "$SDL2_LIB" ]; then
+            echo "libSDL2-2.0.so.0 não encontrada para empacotar" >&2
+            ldconfig -p | grep -i sdl || true
+            exit 1
+          fi
+          cp -L "$SDL2_LIB" dist/linux-x64/
+          echo "=== Dependências do binário ==="
+          ldd dist/linux-x64/BoxEml-Linux || true
+          echo "=== Pacote Linux ==="
+          ls -lh dist/linux-x64
+
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v4.6.2
         with:
           name: BoxEml-linux-x64
-          path: BoxEml-Linux
+          path: dist/linux-x64
 
       - name: Create Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2.28.0
         with:
-          files: BoxEml-Linux
+          files: |
+            dist/linux-x64/BoxEml-Linux
+            dist/linux-x64/libSDL2-2.0.so.0
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -46,8 +46,14 @@ if win:
     resource=out/'app.res'
     subprocess.run([args.zig,'rc','/fo',str(resource),'app.rc'],cwd=ROOT/'assets',check=True)
     objects.append(resource)
-link=[str(ROOT/'third_party/SDL2/lib/libSDL2.dll.a'),'-lcomdlg32','-lshell32','-lole32','-luuid','-lwinhttp','-lcrypt32','-Wl,--subsystem,windows'] if win else ['-l:libSDL2-2.0.so.0','-ldl','-lcurl','-pthread']
+link=[str(ROOT/'third_party/SDL2/lib/libSDL2.dll.a'),'-lcomdlg32','-lshell32','-lole32','-luuid','-lwinhttp','-lcrypt32','-Wl,--subsystem,windows'] if win else ['-l:libSDL2-2.0.so.0','-Wl,-rpath,$ORIGIN','-ldl','-lcurl','-pthread']
 subprocess.run(cxx+[str(p) for p in objects]+link+['-o',str(exe)],check=True)
+if win:
+    # Keep the runtime DLL next to the executable so the build runs out of the box.
+    dll=ROOT/'third_party/SDL2/bin/SDL2.dll'
+    if dll.exists():
+        shutil.copy2(dll,ROOT/'SDL2.dll')
+        print('Copied',dll.name)
 if args.demo:
     if not args.zig:raise SystemExit('Building the GBA homebrew requires --zig. The prebuilt ROM is included.')
     elf=out/'NeonField.elf'
