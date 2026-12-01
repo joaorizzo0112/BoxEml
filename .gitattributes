@@ -21,3 +21,4 @@
 *.so binary
 *.exe binary
 # Large binaries → Git LFS
+assets/engine/*.zip filter=lfs diff=lfs merge=lfs -text
