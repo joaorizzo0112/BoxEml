@@ -145,15 +145,21 @@ jobs:
         run: |
           python tools/build.py --target windows --zig zig
 
-      - name: Package Windows (exe + SDL2.dll)
+      - name: Package Windows (exe + SDL2.dll + assets)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "dist/windows-x64" | Out-Null
           Copy-Item "BoxEml.exe" "dist/windows-x64/" -Force
           Copy-Item "SDL2.dll" "dist/windows-x64/" -Force
+          if (Test-Path "assets") {
+            Copy-Item "assets" "dist/windows-x64/" -Recurse -Force
+            Write-Host "assets/ copiado"
+          } else {
+            Write-Warning "pasta assets/ não encontrada no workspace"
+          }
           Compress-Archive -Path "dist/windows-x64/*" -DestinationPath "dist/BoxEml-windows-x64.zip" -Force
           Write-Host "=== Pacote Windows ==="
-          Get-ChildItem "dist/windows-x64" | Format-Table Name, Length
+          Get-ChildItem "dist/windows-x64" -Recurse | Format-Table Name, Length
           Get-ChildItem "dist/BoxEml-windows-x64.zip" | Format-Table Name, Length
 
       - name: Upload Windows artifact
@@ -190,7 +196,7 @@ jobs:
         run: |
           python3 tools/build.py --target native
 
-      - name: Package Linux (binary + SDL2 runtime)
+      - name: Package Linux (binary + SDL2 runtime + assets)
         run: |
           mkdir -p dist/linux-x64
           cp BoxEml-Linux dist/linux-x64/
@@ -202,7 +208,13 @@ jobs:
             exit 1
           fi
           cp -L "$SDL2_LIB" dist/linux-x64/
-          tar -czf dist/BoxEml-linux-x64.tar.gz -C dist/linux-x64 BoxEml-Linux libSDL2-2.0.so.0
+          if [ -d "assets" ]; then
+            cp -r assets dist/linux-x64/
+            echo "assets/ copiado"
+          else
+            echo "AVISO: pasta assets/ não encontrada no workspace" >&2
+          fi
+          tar -czf dist/BoxEml-linux-x64.tar.gz -C dist/linux-x64 BoxEml-Linux libSDL2-2.0.so.0 assets
           echo "=== Dependências do binário ==="
           ldd dist/linux-x64/BoxEml-Linux || true
           echo "=== Pacote Linux ==="
