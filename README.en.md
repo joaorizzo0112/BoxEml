@@ -303,8 +303,8 @@ Quick summary:
 
 ## 🛡️ Security & DMCA
 
-- **Vulnerabilities**: see [SECURITY.md](SECURITY.md) for responsible disclosure
-- **Copyright / DMCA**: policy in [SECURITY.md](SECURITY.md#dmca--copyright-policy)
+- **Vulnerabilities**: see [SECURITY.md](SECURITY.md) — use **GitHub Security Advisories** (*Security* tab → *Report a vulnerability*)
+- **Copyright / DMCA**: policy in [SECURITY.md](SECURITY.md#dmca--copyright-policy) — follow **GitHub's DMCA process**
 - **Anti-circumvention**: this project does not implement copy-protection decryption
 
 ---
@@ -315,7 +315,7 @@ Quick summary:
 
 - GitHub: https://github.com/joaorizzo0112/BoxEml
 - Issues: https://github.com/joaorizzo0112/BoxEml/issues
-- Security/DMCA: security@boxemulator.dev
+- GitHub profile (public email): https://github.com/joaorizzo0112
 
 ---
 

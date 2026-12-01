@@ -13,9 +13,18 @@
 
 **Não abra issues públicas** para vulnerabilidades de segurança.
 
-Envie um e-mail para: **security@boxemulator.dev** (ou abra um *Security Advisory* privado no GitHub)
+### Opção 1: GitHub Security Advisories (Recomendado)
+Use a aba **"Security" → "Advisories" → "Report a vulnerability"** neste repositório.
+- Processo privado, integrado ao GitHub
+- Notifica mantenedores automaticamente
+- Permite coordenar correção e publicação de CVE se necessário
 
-Inclua:
+### Opção 2: Contato direto
+Se preferir e-mail, use o e-mail público do mantenedor no perfil GitHub: **@joaorizzo0112**
+
+---
+
+**Inclua no relatório:**
 - Descrição da vulnerabilidade
 - Passos para reproduzir (PoC)
 - Impacto estimado
@@ -45,12 +54,10 @@ O Box Emulator é um projeto **open-source, não-comercial**, desenvolvido para 
 
 1. **Verifique primeiro**: o arquivo está em `licenses/` (texto de licença), `third_party/` (código vendored com licença permissiva), ou é código próprio?
 2. **Núcleos libretro**: são projetos separados (pcsx2, Dolphin, PPSSPP, Citra, mGBA, etc.). Contate os mantenedores upstream.
-3. **Notificação formal**: envie para **dmca@boxemulator.dev** com:
-   - Identificação da obra protegida
-   - Localização no repo (caminho/URL)
-   - Declaração de boa-fé
-   - Seus dados de contato
-   - Assinatura física/eletrônica
+3. **Notificação formal**: siga o **processo DMCA do GitHub**:
+   - https://github.com/github/dmca
+   - Ou use o formulário: https://github.com/contact/dmca
+   - Inclua: identificação da obra, localização no repo (caminho/URL), declaração de boa-fé, seus dados de contato, assinatura
 
 Responderemos prontamente e removeremos conteúdo infrator se confirmado.
 
@@ -78,7 +85,8 @@ Para bugs gerais, crashes, problemas de compatibilidade:
 
 ## Contato
 
-- **Segurança/DMCA**: security@boxemulator.dev
+- **Vulnerabilidades de segurança**: GitHub Security Advisories (aba *Security* → *Report a vulnerability*)
+- **DMCA / Direitos autorais**: Processo DMCA do GitHub (links acima)
 - **Issues gerais**: https://github.com/joaorizzo0112/BoxEml/issues
 - **Autor**: João Rizzo (@joaorizzo0112)
 
