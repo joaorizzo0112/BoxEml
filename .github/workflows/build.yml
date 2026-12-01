@@ -28,6 +28,28 @@ jobs:
         with:
           python-version: '3.x'
 
+      - name: Download and setup SDL2 (MinGW x64)
+        shell: pwsh
+        run: |
+          $sdl2Version = "2.28.5"
+          $url = "https://github.com/libsdl-org/SDL/releases/download/release-${sdl2Version}/SDL2-devel-${sdl2Version}-mingw.tar.gz"
+          $archive = "SDL2-mingw.tar.gz"
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          tar -xzf $archive
+          # Estrutura extraída: SDL2-${version}/include/, SDL2-${version}/lib/x64/
+          $extractedDir = "SDL2-${sdl2Version}"
+          # Copiar para third_party/SDL2/ (estrutura esperada pelo build.py)
+          New-Item -ItemType Directory -Force -Path "third_party/SDL2/include" | Out-Null
+          New-Item -ItemType Directory -Force -Path "third_party/SDL2/lib" | Out-Null
+          Copy-Item -Path "${extractedDir}/include/*" -Destination "third_party/SDL2/include/" -Recurse -Force
+          Copy-Item -Path "${extractedDir}/lib/x64/*" -Destination "third_party/SDL2/lib/" -Recurse -Force
+          # Verificar se libSDL2.dll.a existe
+          if (-not (Test-Path "third_party/SDL2/lib/libSDL2.dll.a")) {
+            Write-Error "libSDL2.dll.a não encontrado após extração!"
+            exit 1
+          }
+          Write-Host "SDL2 configurado com sucesso em third_party/SDL2/"
+
       - name: Build Windows
         run: |
           python tools/build.py --target windows --zig zig
