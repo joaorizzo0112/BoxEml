@@ -6,7 +6,7 @@
   <p><strong>Multi-system desktop emulator in C++17 focused on organized library, performance, and usability.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/VERSION-0.12.0-00bcd4?style=for-the-badge" alt="Version 0.12.0" />
+    <img src="https://img.shields.io/badge/VERSION-0.13.0-00bcd4?style=for-the-badge" alt="Version 0.13.0" />
     <img src="https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-e67e22?style=for-the-badge" alt="In development" />
   </p>
 
@@ -77,7 +77,7 @@
 
 The tables below list systems in the project scope and their common extensions.
 
-> **⚠️ Important:** Recognizing a file extension **does not mean** the system or game is fully functional in version `0.12.0`. Always check availability and requirements shown in the app or in the active cores of your build.
+> **⚠️ Important:** Recognizing a file extension **does not mean** the system or game is fully functional in version `0.13.0`. Always check availability and requirements shown in the app or in the active cores of your build.
 
 ### Handhelds
 

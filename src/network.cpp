@@ -2,6 +2,7 @@
 #define NOMINMAX
 #endif
 #include "network.hpp"
+#include "version.hpp"
 #include <algorithm>
 #include <cstdlib>
 #ifdef _WIN32
@@ -29,7 +30,7 @@ HttpResponse httpsRequest(const HttpRequest& request) {
     auto wide=path(request.url).wstring();URL_COMPONENTS u{};u.dwStructSize=sizeof(u);u.dwHostNameLength=u.dwUrlPathLength=u.dwExtraInfoLength=DWORD(-1);
     if(!WinHttpCrackUrl(wide.c_str(),0,0,&u)){response.error="Endereço inválido.";return response;}
     std::wstring host(u.lpszHostName,u.dwHostNameLength),resource(u.lpszUrlPath,u.dwUrlPathLength);if(u.dwExtraInfoLength)resource.append(u.lpszExtraInfo,u.dwExtraInfoLength);
-    Handle session{WinHttpOpen(L"BoxEml/0.12.0 (Windows) rcheevos/12.5",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,WINHTTP_NO_PROXY_NAME,WINHTTP_NO_PROXY_BYPASS,0)};
+    Handle session{WinHttpOpen(L"BoxEml/" BOXEML_VERSION_W L" (Windows) rcheevos/12.5",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,WINHTTP_NO_PROXY_NAME,WINHTTP_NO_PROXY_BYPASS,0)};
     if(!session.h){response.error="Não foi possível iniciar a conexão HTTPS.";return response;}
     WinHttpSetTimeouts(session.h,4000,5000,8000,8000);
     Handle connection{WinHttpConnect(session.h,host.c_str(),u.nPort,0)};
@@ -47,7 +48,7 @@ HttpResponse httpsRequest(const HttpRequest& request) {
 #else
     static const int init=[] {return curl_global_init(CURL_GLOBAL_DEFAULT);}();(void)init;
     auto curl=curl_easy_init();if(!curl){response.error="HTTPS indisponível.";return response;}
-    curl_easy_setopt(curl,CURLOPT_URL,request.url.c_str());curl_easy_setopt(curl,CURLOPT_USERAGENT,"BoxEml/0.12.0 (Linux) rcheevos/12.5");
+    curl_easy_setopt(curl,CURLOPT_URL,request.url.c_str());curl_easy_setopt(curl,CURLOPT_USERAGENT,BOXEML_VERSION_STRING " (Linux) rcheevos/12.5");
     curl_easy_setopt(curl,CURLOPT_CONNECTTIMEOUT,5L);curl_easy_setopt(curl,CURLOPT_TIMEOUT,12L);curl_easy_setopt(curl,CURLOPT_NOSIGNAL,1L);
     if(auto certificates=std::getenv("SSL_CERT_FILE"))if(fs::is_regular_file(path(certificates)))curl_easy_setopt(curl,CURLOPT_CAINFO,certificates);
     curl_easy_setopt(curl,CURLOPT_FOLLOWLOCATION,0L); // Do not forward tokens to redirects.

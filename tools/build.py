@@ -13,6 +13,7 @@ parser.add_argument('--target',choices=['native','windows'],default='native')
 parser.add_argument('--zig',default=shutil.which('zig'))
 parser.add_argument('--jobs',type=int,default=2)
 parser.add_argument('--demo',action='store_true')
+parser.add_argument('--version',default=os.environ.get('BOXEML_VERSION'))
 args=parser.parse_args()
 win=args.target=='windows'
 out=ROOT/'build'/args.target
@@ -22,6 +23,8 @@ cxx=[args.zig,'c++','-target','x86_64-windows-gnu'] if win else [os.environ.get(
 cc=[args.zig,'cc','-target','x86_64-windows-gnu'] if win else [os.environ.get('CC','gcc')]
 includes=[ROOT/'src',ROOT/'third_party',ROOT/'third_party/imgui',ROOT/'third_party/SDL2/include',ROOT/'third_party/rcheevos/include']
 common=['-O2','-DNDEBUG','-DSDL_MAIN_HANDLED','-DRC_CLIENT_SUPPORTS_HASH','-DNOMINMAX']+['-I'+str(p) for p in includes]
+if args.version:
+    common.append('-DBOXEML_VERSION="%s"' % args.version)
 sources=[ROOT/'src'/f for f in ['storage.cpp','experience.cpp','experience_ui.cpp','backup.cpp','graphics.cpp','graphics_ui.cpp','pad.cpp','pad_panel.cpp','media.cpp','engine.cpp','firmware.cpp','ps1_media.cpp','loading.cpp','session_guard.cpp','engine_install.cpp','engine_ui.cpp','systems.cpp','library_tools.cpp','core.cpp','core_vfs.cpp','legacy_state.cpp','gl_video.cpp','app.cpp','chrome.cpp','features.cpp','workbench.cpp','presentation.cpp','network.cpp','achievements.cpp','main.cpp']]
 sources += [ROOT/'third_party/imgui'/f for f in ['imgui.cpp','imgui_draw.cpp','imgui_tables.cpp','imgui_widgets.cpp','backends/imgui_impl_sdl2.cpp','backends/imgui_impl_sdlrenderer2.cpp']]
 sources += [ROOT/'third_party/miniz'/f for f in ['miniz.c','miniz_tdef.c','miniz_tinfl.c','miniz_zip.c']]

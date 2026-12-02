@@ -20,6 +20,15 @@ jobs:
         with:
           lfs: true
 
+      - name: Determine version
+        id: version
+        shell: pwsh
+        run: |
+          $ref = "${{ github.ref_name }}"
+          if ($ref -match '^v(.+)$') { $v = $Matches[1] } else { $v = "0.13.0-dev" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Versão do build: $v"
+
       - name: Install Zig
         shell: pwsh
         run: |
@@ -184,7 +193,7 @@ jobs:
 
       - name: Build Windows
         run: |
-          python tools/build.py --target windows --zig zig
+          python tools/build.py --target windows --zig zig --version "${{ steps.version.outputs.version }}"
 
       - name: Package Windows (exe + SDL2.dll + assets + cores)
         shell: pwsh
@@ -236,6 +245,14 @@ jobs:
         with:
           lfs: true
 
+      - name: Determine version
+        id: version
+        run: |
+          ref="${{ github.ref_name }}"
+          if [[ "$ref" == v* ]]; then v="${ref#v}"; else v="0.13.0-dev"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Versão do build: $v"
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -278,7 +295,7 @@ jobs:
 
       - name: Build Linux
         run: |
-          python3 tools/build.py --target native
+          python3 tools/build.py --target native --version "${{ steps.version.outputs.version }}"
 
       - name: Package Linux (binary + SDL2 runtime + assets + cores)
         run: |

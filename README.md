@@ -6,7 +6,7 @@
   <p><strong>Emulador multisistema para desktop em C++17 com foco em biblioteca organizada, desempenho e praticidade.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/VERS%C3%83O-0.12.0-00bcd4?style=for-the-badge" alt="Versão 0.12.0" />
+    <img src="https://img.shields.io/badge/VERS%C3%83O-0.13.0-00bcd4?style=for-the-badge" alt="Versão 0.13.0" />
     <img src="https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-e67e22?style=for-the-badge" alt="Em desenvolvimento" />
   </p>
 
@@ -77,7 +77,7 @@ O **Box Emulator** centraliza diferentes sistemas de videogame em um único ambi
 
 As tabelas abaixo listam os sistemas previstos no escopo do projeto e suas extensões habituais.
 
-> **⚠️ Importante:** Reconhecer uma extensão de arquivo **não significa** que o sistema ou o jogo esteja totalmente funcional na versão `0.12.0`. Verifique sempre a disponibilidade e os requisitos exibidos no próprio aplicativo ou nos núcleos ativos da sua compilação.
+> **⚠️ Importante:** Reconhecer uma extensão de arquivo **não significa** que o sistema ou o jogo esteja totalmente funcional na versão `0.13.0`. Verifique sempre a disponibilidade e os requisitos exibidos no próprio aplicativo ou nos núcleos ativos da sua compilação.
 
 ### Portáteis
 

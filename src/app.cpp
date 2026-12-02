@@ -4,6 +4,7 @@
 #include "app.hpp"
 #include "video.hpp"
 #include "session_guard.hpp"
+#include "version.hpp"
 #include "firmware.hpp"
 #include "imgui/backends/imgui_impl_sdl2.h"
 #include "miniz/miniz.h"
@@ -462,7 +463,7 @@ void App::settings(){auto& s=store.settings;bool changed=false;
 void App::about(){
     if(auto logo=thumbnail(base/"assets/BoxEml.png")){ui::Image((ImTextureID)(intptr_t)logo,{72,72});ui::SameLine();}ui::PushFont(large);ui::TextUnformatted("Box Emulator");ui::PopFont();gap(8);
     wrapped("Box Emulator é um aplicativo nativo para organizar e jogar consoles clássicos. A interface foi criada para PC e seleciona o núcleo libretro correspondente ao sistema de cada ROM.");
-    section("VERSÃO 0.12.0");ui::Text("Núcleo: %s %s",core.name.c_str(),core.version.c_str());ui::Text("Interface: C++17, SDL2 e Dear ImGui");ui::TextUnformatted("Autor do aplicativo: @joaorizzo0112");
+    section("VERSÃO " BOXEML_VERSION);ui::Text("Núcleo: %s %s",core.name.c_str(),core.version.c_str());ui::Text("Interface: C++17, SDL2 e Dear ImGui");ui::TextUnformatted("Autor do aplicativo: @joaorizzo0112");
     gap(12);if(button("Meu GitHub",{170,38}))SDL_OpenURL("https://github.com/joaorizzo0112");ui::SameLine();if(button("Projeto mGBA",{170,38}))SDL_OpenURL("https://mgba.io");
     section("O QUE ESTÁ INCLUÍDO");wrapped("Biblioteca local, favoritos, busca, ZIP, save do cartucho, 9 slots e estado automático, rebobinar, velocidade 2×/4×/8×, controles remapeáveis, gamepad, turbo, filtros, áudio, sensor solar, cheats e capturas PNG.");
     section("ESCOPO DESTA VERSÃO");wrapped("Os jogos abrem nesta janela com os núcleos incluídos. Os modos DS e 3DS permitem ampliar e alternar as telas pelo menu Vídeo ou pelos atalhos. Cabo link e multiplayer, sincronização em nuvem, gravação de vídeo e patches IPS/UPS ainda não estão implementados. O sensor de movimento e os acessórios especiais não são expostos pela interface. Compatibilidade com jogos e códigos depende do núcleo e da ROM.");

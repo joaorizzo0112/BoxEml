@@ -150,4 +150,4 @@ licenses/
 
 ---
 
-*Última atualização: 2026-12-01 — Box Emulator 0.12.0*
+*Última atualização: 2026-12-02 — Box Emulator 0.13.0*

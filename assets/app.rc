@@ -1,8 +1,8 @@
 1 ICON "BoxEml.ico"
 1 24 "app.manifest"
 1 VERSIONINFO
-FILEVERSION 0,12,0,0
-PRODUCTVERSION 0,12,0,0
+FILEVERSION 0,13,0,0
+PRODUCTVERSION 0,13,0,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -15,12 +15,12 @@ BEGIN
   BEGIN
    VALUE "CompanyName", "Rizzo"
    VALUE "FileDescription", "Box Emulator - Emulador multissistema"
-   VALUE "FileVersion", "0.12.0"
+   VALUE "FileVersion", "0.13.0"
    VALUE "InternalName", "BoxEml"
    VALUE "LegalCopyright", "Copyright (c) 2026 Rizzo"
    VALUE "OriginalFilename", "BoxEml.exe"
    VALUE "ProductName", "Box Emulator"
-   VALUE "ProductVersion", "0.12.0"
+   VALUE "ProductVersion", "0.13.0"
   END
  END
  BLOCK "VarFileInfo"

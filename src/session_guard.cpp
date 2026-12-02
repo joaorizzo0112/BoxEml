@@ -1,4 +1,5 @@
 #include "session_guard.hpp"
+#include "version.hpp"
 #include <fstream>
 #include <mutex>
 #include <sstream>
@@ -55,7 +56,7 @@ void closeCoreLog(){std::lock_guard<std::mutex> lock(gate);if(trace.is_open())tr
 void markCore(const Store& store,const Game& game,const char* stage){
     auto dir=store.root/"logs";fs::create_directories(dir);
     {std::lock_guard<std::mutex> lock(gate);
-      if(!trace.is_open()){trace.open(dir/"nucleo.log",std::ios::trunc);trace<<"Box Emulator 0.12.0\n";logBytes=0;}
+      if(!trace.is_open()){trace.open(dir/"nucleo.log",std::ios::trunc);trace<<"Box Emulator "<<BOXEML_VERSION<<"\n";logBytes=0;}
     }
     atomicWrite(marker(store.root),[&]{
         auto msg=json{{"id",game.id},{"title",game.title},{"core",systemInfo(game.system).core},{"phase",stage}}.dump();

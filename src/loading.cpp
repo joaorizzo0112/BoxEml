@@ -1,5 +1,6 @@
 #include "loading.hpp"
 #include "app.hpp"
+#include "version.hpp"
 #include "stb_image.h"
 #include <algorithm>
 #include <cmath>
@@ -42,7 +43,7 @@ void drawBootScreen(SDL_Texture* logo,ImFont* f,const char* status,int done,int 
     center(dl,f,sz.y<650?32:40,x,sz.y*.60f,IM_COL32(231,244,250,255),"Box Emulator",sz.x*.9f);
     rail(dl,x,sz.y*.74f,std::min(420.f,sz.x*.55f),float(done)/total);
     center(dl,f,17,x,sz.y*.74f+14,IM_COL32(171,192,216,255),status,sz.x*.85f);
-    center(dl,f,13,x,sz.y-38,IM_COL32(149,169,195,255),"Versão 0.12.0",sz.x*.9f);
+    center(dl,f,13,x,sz.y-38,IM_COL32(149,169,195,255),"Versão " BOXEML_VERSION,sz.x*.9f);
 }
 void App::drawLaunch(){
     auto g=store.find(launchId);if(!g)return;

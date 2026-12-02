@@ -1,4 +1,5 @@
 #include "backup.hpp"
+#include "version.hpp"
 #include "miniz/miniz.h"
 #include <algorithm>
 #include <chrono>
@@ -60,7 +61,7 @@ BackupResult exportBackup(const fs::path& root,const fs::path& destination,Backu
     progress.total=files.size();progress.done=0;
     RemoveTree cleanup{temporary};auto out=file(temporary,true);Zip z;z.writer=true;
     if(!mz_zip_writer_init_cfile(&z.value,out.get(),MZ_ZIP_FLAG_WRITE_ZIP64))throw Error("Não foi possível iniciar o ZIP.");z.active=true;
-    auto manifest=json({{"format","BoxEml-backup"},{"version",1},{"application","0.11.0"},{"files",files.size()},{"bytes",size},{"created",timestamp()},{"externalGames","references"}}).dump(2);
+    auto manifest=json({{"format","BoxEml-backup"},{"version",1},{"application",BOXEML_VERSION},{"files",files.size()},{"bytes",size},{"created",timestamp()},{"externalGames","references"}}).dump(2);
     if(!mz_zip_writer_add_mem(&z.value,"BoxEml-backup.json",manifest.data(),manifest.size(),1))throw Error("Falha ao gravar o manifesto do backup.");
     for(auto& entry:files){auto in=file(entry.first,false);auto name="data/"+entry.second.generic_u8string();if(!mz_zip_writer_add_cfile(&z.value,name.c_str(),in.get(),fs::file_size(entry.first),nullptr,nullptr,0,1,nullptr,0,nullptr,0))throw Error("Falha ao incluir "+utf8(entry.second));progress.done++;}
     if(!mz_zip_writer_finalize_archive(&z.value))throw Error("Não foi possível finalizar o backup.");
